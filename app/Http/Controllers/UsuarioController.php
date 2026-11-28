@@ -55,14 +55,12 @@ class UsuarioController extends Controller
         $usuario->name = $request->name;
         $usuario->email = $request->email;
 
-        // Só troca a senha se algo foi digitado (o model já faz o hash)
         if ($request->filled('password')) {
             $usuario->password = $request->password;
         }
 
         $usuario->save();
 
-        // Se editou a si mesmo, atualiza o nome mostrado na barra superior
         if ($usuario->id == session('usuario_id')) {
             session(['usuario_nome' => $usuario->name]);
         }

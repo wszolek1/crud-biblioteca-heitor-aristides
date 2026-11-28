@@ -18,7 +18,7 @@ class LivroController extends Controller
         return view('livros.index', compact('livros'));
     }
 
-        public function pdf()
+    public function pdf()
     {
         $livros = Livro::with(['autor', 'genero', 'editora'])
             ->orderBy('titulo')
@@ -120,6 +120,9 @@ class LivroController extends Controller
         }
 
         $livro = Livro::findOrFail($id);
+        if ($livro->emprestimos()->whereNull('data_devolucao')->exists()) {
+            return redirect()->route('livros.index')->with('erro', 'Este livro possui empréstimos em aberto e não pode ser excluído.');
+        }
         $livro->delete();
 
         return redirect()->route('livros.index')->with('sucesso', 'Livro excluído com sucesso!');
