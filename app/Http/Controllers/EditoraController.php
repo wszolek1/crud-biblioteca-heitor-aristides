@@ -89,7 +89,7 @@ class EditoraController extends Controller
 
         $editora = Editora::findOrFail($id);
 
-        if ($editora->livros()->exists()) {
+        if ($editora->livros()->withTrashed()->exists()) {
             return redirect()->route('editoras.index')->with('erro', 'Esta editora possui livros cadastrados e não pode ser excluída.');
         }
 

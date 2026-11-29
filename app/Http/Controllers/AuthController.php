@@ -62,7 +62,6 @@ class AuthController extends Controller
             'password.confirmed' => 'A confirmação da senha não confere.',
         ]);
 
-        // O model User já faz o hash da senha (cast 'hashed')
         $usuario = User::create([
             'name' => $request->name,
             'email' => $request->email,

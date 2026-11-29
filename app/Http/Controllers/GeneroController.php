@@ -79,7 +79,7 @@ class GeneroController extends Controller
 
         $genero = Genero::findOrFail($id);
 
-        if ($genero->livros()->exists()) {
+        if ($genero->livros()->withTrashed()->exists()) {
             return redirect()->route('generos.index')->with('erro', 'Este gênero possui livros cadastrados e não pode ser excluído.');
         }
 

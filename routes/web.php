@@ -3,7 +3,9 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AutorController;
 use App\Http\Controllers\EditoraController;
+use App\Http\Controllers\EmprestimoController;
 use App\Http\Controllers\GeneroController;
+use App\Http\Controllers\LeitorController;
 use App\Http\Controllers\LivroController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UsuarioController;
@@ -47,6 +49,19 @@ Route::middleware('checkIsLogged')->group(function () {
     Route::get('/editoras/{id}/editar', [EditoraController::class, 'edit'])->name('editoras.edit');
     Route::put('/editoras/{id}', [EditoraController::class, 'update'])->name('editoras.update');
     Route::delete('/editoras/{id}', [EditoraController::class, 'destroy'])->name('editoras.destroy');
+
+    Route::get('/leitores', [LeitorController::class, 'index'])->name('leitores.index');
+    Route::get('/leitores/novo', [LeitorController::class, 'create'])->name('leitores.create');
+    Route::post('/leitores', [LeitorController::class, 'store'])->name('leitores.store');
+    Route::get('/leitores/{id}/editar', [LeitorController::class, 'edit'])->name('leitores.edit');
+    Route::put('/leitores/{id}', [LeitorController::class, 'update'])->name('leitores.update');
+    Route::delete('/leitores/{id}', [LeitorController::class, 'destroy'])->name('leitores.destroy');
+
+    Route::get('/emprestimos', [EmprestimoController::class, 'index'])->name('emprestimos.index');
+    Route::get('/emprestimos/novo', [EmprestimoController::class, 'create'])->name('emprestimos.create');
+    Route::post('/emprestimos', [EmprestimoController::class, 'store'])->name('emprestimos.store');
+    Route::put('/emprestimos/{id}/devolver', [EmprestimoController::class, 'devolver'])->name('emprestimos.devolver');
+    Route::delete('/emprestimos/{id}', [EmprestimoController::class, 'destroy'])->name('emprestimos.destroy');
 
     Route::get('/cadastro', [AuthController::class, 'showRegister'])->name('register');
     Route::post('/cadastro', [AuthController::class, 'register'])->name('register.store');

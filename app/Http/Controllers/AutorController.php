@@ -84,6 +84,11 @@ class AutorController extends Controller
         }
 
         $autor = Autor::findOrFail($id);
+
+        if ($autor->livros()->withTrashed()->exists()) {
+            return redirect()->route('autores.index')->with('erro', 'Este autor possui livros cadastrados e não pode ser excluído.');
+        }
+
         $autor->delete();
 
         return redirect()->route('autores.index')->with('sucesso', 'Autor excluído com sucesso!');
